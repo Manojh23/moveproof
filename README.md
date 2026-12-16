@@ -12,7 +12,7 @@ MoveProof helps student renters document apartment conditions and track shared d
 ## Use the inspection journal
 
 1. Select **Explore the demo** to browse 1,000 synthetic inspections, or create an account for your own journal.
-2. Select **New inspection** and record the apartment name, date, inspection type, and each room’s condition. Add notes and up to three photo links per room if needed.
+2. Select **New inspection** and record the apartment name, date, inspection type, and each room’s condition. For a move-out inspection, **Find move-in room names** can suggest names from the matching move-in record. Add notes and up to three photo links per room if needed.
 3. Under **Find inspections**, filter by apartment, inspection type, or date. Choose **Oldest first** to find earlier records. Select **Apply filters** to see the active filters and matching count, or **Clear filters** to reset the list. Open a record to read, edit, or delete it.
 4. Select **Compare inspections** and choose a move-in and a move-out record for the same apartment. The demo includes both inspections for **Beacon Street Apartment**. Select **Print comparison** to print the table or save a PDF from your browser.
 
@@ -58,13 +58,13 @@ Client-side React uses the Fetch API to call same-origin Express endpoints. The 
 | `users`              | Registered renter accounts and password hashes.                                                                                                                            |
 | `sessions`           | Passport login sessions with an expiration time.                                                                                                                           |
 
-The [design document](docs/DESIGN.md) covers both workflows, personas, user stories, and the final Inspection Journal changes.
+The [design document](docs/DESIGN.md) covers both workflows, personas, user stories, and the final interface.
 
-### Final project iteration: Inspection Journal (Manoj Harridoss)
+## Usability and accessibility
 
-Usability feedback highlighted how hard it was to find older records. The journal now groups search and sorting under **Find inspections**, shows applied filters, and announces the result count. It supports sorting by oldest date across the full collection, including demo records.
+Manoj and Kavya each ran three usability sessions. The feedback led to a clearer journal search, guidance for entering room and deposit details, and more visible actions. The [usability study summary](docs/USABILITY-STUDY.md) describes the tasks, results, and changes.
 
-The six Inspection Journal components use CSS Modules. The main action sits next to the page heading. Instrument Serif distinguishes page titles, and DM Sans keeps forms and controls readable. Dark green identifies the primary action, outlined buttons indicate secondary actions and cancellation, and rust marks deletion.
+The components use CSS Modules with shared design tokens. Instrument Serif distinguishes page titles, and DM Sans keeps forms and controls readable. Dark green identifies the primary action, outlined buttons indicate secondary actions and cancellation, and rust marks deletion.
 
 Use **Tab** and **Shift+Tab** to move through the controls, **Enter** to apply filters, and the arrow keys to select a sort order. The first Tab on the landing page reveals **Skip to content**. The [validation notes](docs/DESIGN.md#validation) describe the keyboard and axe checks.
 
@@ -86,4 +86,4 @@ Source code is covered by the [MIT License](LICENSE). The interface uses a [livi
 
 ## AI disclosure
 
-AI assistance was used for Project 3 research, brainstorming, and planning. Codex also assisted with implementing, testing, and documenting the final project iteration of the Inspection Journal.
+AI assistance was used for Project 3 research, brainstorming, and planning. Codex also assisted with implementing, testing, and documenting the final iteration.

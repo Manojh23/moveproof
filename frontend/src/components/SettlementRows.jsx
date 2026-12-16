@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import "../styles/SettlementRows.css";
+import styles from "../styles/SettlementRows.module.css";
 
 const groups = {
   deductions: {
@@ -34,15 +34,22 @@ export default function SettlementRows({ type, rows, roommates, onChange }) {
   }
 
   return (
-    <fieldset className="settlement-rows">
+    <fieldset className={styles["settlement-rows"]}>
       <legend>{group.title}</legend>
+      <p className="hint">
+        {type === "deductions"
+          ? "Optional. Add agreed charges, such as a $50 cleaning fee. Split a charge equally or assign it to one roommate."
+          : type === "payments"
+            ? "Optional. Record an amount a roommate actually received and the date it arrived."
+            : "Optional. Keep a dated note about a follow-up or refund update."}
+      </p>
       {type === "deductions" && (
         <p className="hint">
           An equal split distributes any leftover cents in roommate order.
         </p>
       )}
       {rows.map((row, index) => (
-        <div className="settlement-editor-row" key={row.key}>
+        <div className={styles["settlement-editor-row"]} key={row.key}>
           {type === "deductions" ? (
             <label>
               Description

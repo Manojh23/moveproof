@@ -52,8 +52,8 @@
   font-size: 0.75rem;
   font-weight: 750;
 }
-.settlement-status.pending,
-.settlement-status.partial {
+.settlement-status[data-status="pending"],
+.settlement-status[data-status="partial"] {
   background: #f4e9d5;
   color: #664821;
 }

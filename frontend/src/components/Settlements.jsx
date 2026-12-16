@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { request } from "../api.js";
 import { userType } from "../models.js";
 import { money, statuses } from "../settlementModels.js";
-import "../styles/Settlements.css";
+import styles from "../styles/Settlements.module.css";
 
 export default function Settlements({ user }) {
   const [params, setParams] = useSearchParams();
@@ -36,13 +36,13 @@ export default function Settlements({ user }) {
   }
 
   return (
-    <article className="workspace settlements-page">
+    <article className="workspace">
       {user.demo && (
-        <p className="settlements-demo">
+        <p className={styles["settlements-demo"]}>
           Demo mode · Synthetic settlements are read-only.
         </p>
       )}
-      <div className="settlements-heading">
+      <div className={styles["settlements-heading"]}>
         <div>
           <h1>Deposit tracker</h1>
           <p>
@@ -56,7 +56,7 @@ export default function Settlements({ user }) {
           </Link>
         )}
       </div>
-      <div className="settlements-toolbar">
+      <div className={styles["settlements-toolbar"]}>
         <label>
           Refund status
           <select
@@ -86,10 +86,13 @@ export default function Settlements({ user }) {
       )}
       {data &&
         (data.records.length ? (
-          <ul className="settlements-list">
+          <ul className={styles["settlements-list"]}>
             {data.records.map((record) => (
               <li key={record.id}>
-                <span className={"settlement-status " + record.summary.status}>
+                <span
+                  className={styles["settlement-status"]}
+                  data-status={record.summary.status}
+                >
                   {statuses[record.summary.status]}
                 </span>
                 <h2>
@@ -116,7 +119,10 @@ export default function Settlements({ user }) {
           </p>
         ))}
       {data && data.total > data.pageSize && (
-        <nav className="settlements-pagination" aria-label="Settlement pages">
+        <nav
+          className={styles["settlements-pagination"]}
+          aria-label="Settlement pages"
+        >
           <button
             type="button"
             className="button button-secondary"

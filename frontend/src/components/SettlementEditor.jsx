@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { request } from "../api.js";
 import SettlementRows from "./SettlementRows.jsx";
-import "../styles/SettlementEditor.css";
+import styles from "../styles/SettlementEditor.module.css";
 
 const newPerson = () => ({
   id: crypto.randomUUID(),
@@ -114,7 +114,7 @@ export default function SettlementEditor() {
   const back = id ? "/settlements/" + id : "/settlements";
 
   return (
-    <article className="workspace settlement-editor">
+    <article className={`workspace ${styles["settlement-editor"]}`}>
       <Link className="back-link" to={back}>
         ← {id ? "Back to settlement" : "Deposit tracker"}
       </Link>
@@ -135,6 +135,10 @@ export default function SettlementEditor() {
           </label>
           <fieldset>
             <legend>Roommate contributions</legend>
+            <p className="hint">
+              Enter what each roommate paid toward the original deposit, such as
+              600.00. Enter 0.00 if they did not contribute.
+            </p>
             {draft.roommates.map((person, index) => {
               const hasEntries = [...draft.deductions, ...draft.payments].some(
                 (entry) => entry.roommateId === person.id,
@@ -147,7 +151,10 @@ export default function SettlementEditor() {
                   ),
                 );
               return (
-                <div className="settlement-editor-row" key={person.id}>
+                <div
+                  className={styles["settlement-editor-row"]}
+                  key={person.id}
+                >
                   <label>
                     Roommate {index + 1} name
                     <input
