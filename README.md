@@ -62,7 +62,7 @@ The [design document](docs/DESIGN.md) covers both workflows, personas, user stor
 
 ## Usability and accessibility
 
-Manoj and Kavya each ran three usability sessions. The feedback led to a clearer journal search, guidance for entering room and deposit details, and more visible actions. The [usability study summary](docs/USABILITY-STUDY.md) describes the tasks, results, and changes.
+Manoj and Kavya each moderated three usability sessions. Manoj tested how renters found and managed inspection and deposit records. Kavya observed renters saving inspections, adding rooms, and recording a move-out problem. Her review led to an explicit condition choice, a date written in words, and suggestions for reusing move-in room names. The [study report](docs/USABILITY-STUDY.md) describes the tasks, results, and changes.
 
 The components use CSS Modules with shared design tokens. Instrument Serif distinguishes page titles, and DM Sans keeps forms and controls readable. Dark green identifies the primary action, outlined buttons indicate secondary actions and cancellation, and rust marks deletion.
 
