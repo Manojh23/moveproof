@@ -9,6 +9,14 @@ MoveProof helps student renters document apartment conditions and track shared d
 
 ![MoveProof demo showing the active apartment filter, oldest-first sort, and matching inspection records](docs/inspection-journal-final.webp)
 
+[Design document](docs/DESIGN.md) · [Usability study](docs/USABILITY-STUDY.md) · [Accessibility checks](docs/DESIGN.md#validation)
+
+## What changed for the final project
+
+- **Find older inspections.** The journal now groups its filters, offers oldest-first sorting, and shows the active filters and result count.
+- **Record the right room and date.** The editor asks renters to choose a condition, spells out the date, and can suggest room names from the matching move-in inspection.
+- **Enter deposit details with more confidence.** The settlement form explains contributions, deductions, and payments. Delete confirmation starts on **Cancel** so it is easy to back out with the keyboard.
+
 ## Use the inspection journal
 
 1. Select **Explore the demo** to browse 1,000 synthetic inspections, or create an account for your own journal.
@@ -58,11 +66,9 @@ Client-side React uses the Fetch API to call same-origin Express endpoints. The 
 | `users`              | Registered renter accounts and password hashes.                                                                                                                            |
 | `sessions`           | Passport login sessions with an expiration time.                                                                                                                           |
 
-The [design document](docs/DESIGN.md) covers both workflows, personas, user stories, and the final interface.
-
 ## Usability and accessibility
 
-Manoj and Kavya each moderated three usability sessions. Manoj tested how renters found and managed inspection and deposit records. Kavya observed renters saving inspections, adding rooms, and recording a move-out problem. Her review led to an explicit condition choice, a date written in words, and suggestions for reusing move-in room names. The [study report](docs/USABILITY-STUDY.md) describes the tasks, results, and changes.
+We ran six usability sessions, three per teammate. Manoj observed account setup and tasks across the journal and deposit tracker. Kavya focused on recording move-in conditions, adding rooms, and saving a move-out inspection. The [public study summary](docs/USABILITY-STUDY.md) shows the tasks, results, and how the findings informed the updates. The full reports and recording links are reserved for course staff.
 
 The components use CSS Modules with shared design tokens. Instrument Serif distinguishes page titles, and DM Sans keeps forms and controls readable. Dark green identifies the primary action, outlined buttons indicate secondary actions and cancellation, and rust marks deletion.
 
