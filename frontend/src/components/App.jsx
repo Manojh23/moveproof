@@ -16,7 +16,7 @@ import Comparison from "./Comparison.jsx";
 import Settlements from "./Settlements.jsx";
 import SettlementDetail from "./SettlementDetail.jsx";
 import SettlementEditor from "./SettlementEditor.jsx";
-import "../styles/App.css";
+import styles from "../styles/App.module.css";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -64,7 +64,7 @@ export default function App() {
   }
 
   const start = loading ? (
-    <p className="app-loading" role="status">
+    <p className={styles["app-loading"]} role="status">
       Loading MoveProof…
     </p>
   ) : user ? (
@@ -75,17 +75,17 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a className={styles["skip-link"]} href="#main">
         Skip to content
       </a>
-      <header className="site-header">
-        <div className="site-nav">
-          <Link className="brand" to={user ? "/journal" : "/"}>
-            <span className="brand-mark" aria-hidden="true">
+      <header className={styles["site-header"]}>
+        <div className={styles["site-nav"]}>
+          <Link className={styles["brand"]} to={user ? "/journal" : "/"}>
+            <span className={styles["brand-mark"]} aria-hidden="true">
               <span></span>
               <span></span>
             </span>
-            MoveProof<span className="brand-dot">.</span>
+            MoveProof<span className={styles["brand-dot"]}>.</span>
           </Link>
           {user && (
             <nav aria-label="Main navigation">
@@ -100,7 +100,7 @@ export default function App() {
       </header>
       <main id="main" ref={main} tabIndex={-1}>
         {error && (
-          <p className="site-error error" role="alert">
+          <p className={`${styles["site-error"]} error`} role="alert">
             {error}
           </p>
         )}
@@ -172,7 +172,7 @@ export default function App() {
           {user && <Route path="*" element={<Navigate to="/" replace />} />}
         </Routes>
       </main>
-      <footer className="site-footer">
+      <footer className={styles["site-footer"]}>
         <span>MoveProof</span>
         <span>Apartment inspections and deposits</span>
       </footer>

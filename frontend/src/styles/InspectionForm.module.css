@@ -18,6 +18,13 @@
   margin-top: 1.45rem;
   margin-bottom: 0.4rem;
 }
+.room-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
 .room-editor {
   border: 1px solid var(--line);
   border-radius: 0.7rem;

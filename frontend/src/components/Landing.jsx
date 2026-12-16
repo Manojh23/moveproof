@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import { request } from "../api.js";
-import "../styles/Landing.css";
+import styles from "../styles/Landing.module.css";
 
 export default function Landing({ onSignIn }) {
   const [register, setRegister] = useState(false);
@@ -30,10 +30,10 @@ export default function Landing({ onSignIn }) {
   }
 
   return (
-    <div className="landing">
-      <section className="landing-intro">
-        <div className="landing-copy">
-          <p className="eyebrow">Your apartment record</p>
+    <div className={styles["landing"]}>
+      <section className={styles["landing-intro"]}>
+        <div className={styles["landing-copy"]}>
+          <p className={styles["eyebrow"]}>Your apartment record</p>
           <h1>
             Know what changed
             <br />
@@ -45,14 +45,14 @@ export default function Landing({ onSignIn }) {
           </p>
         </div>
         <img
-          className="landing-photo"
+          className={styles["landing-photo"]}
           src="/living-room.webp"
           alt="Sunny apartment living room with a beige sofa"
           width="1400"
           height="934"
         />
       </section>
-      <section className="signin-card" aria-labelledby="signin-title">
+      <section className={styles["signin-card"]} aria-labelledby="signin-title">
         <h2 id="signin-title">
           {register ? "Create an account" : "Sign in to your journal"}
         </h2>
@@ -107,7 +107,7 @@ export default function Landing({ onSignIn }) {
             ? "Already have an account? Sign in"
             : "New here? Create an account"}
         </button>
-        <div className="demo-action">
+        <div className={styles["demo-action"]}>
           <button
             className="button button-secondary"
             type="button"

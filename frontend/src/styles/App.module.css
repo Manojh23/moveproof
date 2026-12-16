@@ -1,9 +1,9 @@
-#root {
+:global(#root) {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
-#main {
+:global(#main) {
   flex: 1;
 }
 .site-header {

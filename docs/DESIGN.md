@@ -78,18 +78,18 @@ The workflows each keep their own apartment label and own records. Express provi
 
 ## Implementation details
 
-The project uses Node.js, Express with ES modules, client-rendered React with Hooks, the native MongoDB driver, and Passport sessions. React components have their own files, and styled components import their corresponding CSS.
+The project uses Node.js, Express with ES modules, client-rendered React with Hooks, the native MongoDB driver, and Passport sessions. Each React component has its own file and declares its props with PropTypes. Component-specific styles use CSS Modules, with a shared global stylesheet for design tokens and base controls.
 
-## Final iteration · Inspection Journal
+## Final iteration
 
-In the usability study, a participant reported that finding older records was difficult even with the original filters. Manoj grouped the filters under a visible heading, added oldest-first sorting across all pages, and added an applied-filter summary with a reset action. The result count updates when filters or pages change.
+The [usability study](USABILITY-STUDY.md) combines the findings from Manoj's and Kavya's three sessions each. The journal groups filters under a visible heading, sorts oldest first across all pages, and summarizes applied filters with a reset action. The inspection editor requires an explicit condition, spells out the selected date, and suggests room names from a matching move-in inspection. The settlement editor explains how to enter contributions, deductions, and refunds.
 
 The journal aligns headings and controls on a shared grid. Controls wrap on narrow screens in the same order as the keyboard flow. Instrument Serif sets the page titles, and DM Sans is used for forms, controls, and record details. Dark green marks primary actions, outlined buttons mark secondary actions and cancellation, and rust marks deletion.
 
-The journal uses labeled native controls, a results status announcement, and a visible keyboard focus indicator. Focus moves to a new room's first input after adding it and to the result heading after running a comparison. Delete confirmation opens with focus on **Cancel** and returns focus to the original button if canceled. Each of the six Inspection Journal components has its own CSS Module.
+The journal uses labeled native controls, a results status announcement, and a visible keyboard focus indicator. Focus moves to a new room's first input after adding it and to the result heading after running a comparison. Inspection and settlement delete confirmations open with focus on **Cancel** and return focus to the original button if canceled. The comparison and roommate tables can be scrolled from the keyboard.
 
 ### Validation
 
 - `npm run lint`, `npm run format:check`, and `npm run build` passed.
-- Browser checks against a local MongoDB covered demo entry, skip-to-content, oldest-first ordering across pages, applying and clearing filters, comparison, and creating, viewing, editing, and deleting an inspection. The demo displayed 1,000 inspections and 1,000 settlements.
-- Axe reported zero violations and zero items requiring review across nine states: landing, demo journal, filtered journal, comparison results, inspection editor, inspection detail, demo deposit list, demo deposit detail, and settlement editor.
+- Browser checks against a local MongoDB covered the keyboard flow, filtering and sorting across pages, comparison, required room conditions, the written date preview, move-in room suggestions, and creating, viewing, editing, and deleting records in both workflows. The demo displayed 1,000 inspections and 1,000 settlements.
+- Axe reported zero violations and zero items requiring review across 11 states, including sign-in, demo and filtered lists, editors, detail pages, room suggestions, and comparison results.

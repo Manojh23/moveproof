@@ -3,18 +3,38 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { request } from "../api.js";
 import styles from "../styles/InspectionForm.module.css";
 
-const emptyRoom = { name: "", condition: "Good", notes: "", links: "" };
+const emptyRoom = { name: "", condition: "", notes: "", links: "" };
 const newRoom = () => ({ ...emptyRoom, key: crypto.randomUUID() });
+const longDate = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 
 export default function InspectionForm() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [record, setRecord] = useState(null);
+  const [details, setDetails] = useState({
+    apartment: "",
+    date: "",
+    phase: "move-in",
+  });
   const [rooms, setRooms] = useState(() => [newRoom()]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [suggestions, setSuggestions] = useState(null);
+  const [findingRooms, setFindingRooms] = useState(false);
   const newRoomInput = useRef(null);
   const roomToFocus = useRef(null);
+  const apartment = details.apartment.trim();
+  const selectedDate = new Date(details.date + "T00:00:00Z");
+  const datePreview = Number.isFinite(selectedDate.valueOf())
+    ? longDate.format(selectedDate)
+    : "";
+  const roomSearch = JSON.stringify([apartment, details.date]);
+  const currentSuggestions =
+    suggestions?.key === roomSearch ? suggestions : null;
+  const moveOut = details.phase === "move-out";
 
   useEffect(() => {
     if (!roomToFocus.current) return;
@@ -28,6 +48,11 @@ export default function InspectionForm() {
     request("/inspections/" + id, { signal: controller.signal })
       .then((value) => {
         setRecord(value);
+        setDetails({
+          apartment: value.apartment,
+          date: value.date,
+          phase: value.phase,
+        });
         setRooms(
           value.rooms.map((room) => ({
             ...room,
@@ -41,6 +66,33 @@ export default function InspectionForm() {
       });
     return () => controller.abort();
   }, [id]);
+
+  function editDetails({ target: { name, value } }) {
+    setDetails((current) => ({ ...current, [name]: value }));
+  }
+
+  async function findMoveInRooms() {
+    setFindingRooms(true);
+    setSuggestions(null);
+    try {
+      const { records } = await request(
+        "/inspections/choices?" + new URLSearchParams({ apartment }),
+      );
+      const match = records.find(
+        ({ phase, date }) =>
+          phase === "move-in" && (!details.date || date <= details.date),
+      );
+      const inspection = match && (await request("/inspections/" + match.id));
+      setSuggestions({
+        key: roomSearch,
+        names: inspection ? inspection.rooms.map(({ name }) => name) : [],
+      });
+    } catch (failure) {
+      setSuggestions({ key: roomSearch, error: failure.message });
+    } finally {
+      setFindingRooms(false);
+    }
+  }
 
   function editRoom(key, field, value) {
     setRooms((current) =>
@@ -100,7 +152,8 @@ export default function InspectionForm() {
               <input
                 name="apartment"
                 maxLength={100}
-                defaultValue={record?.apartment}
+                value={details.apartment}
+                onChange={editDetails}
                 placeholder="e.g. Beacon Street Apartment"
                 required
               />
@@ -110,23 +163,62 @@ export default function InspectionForm() {
               <input
                 type="date"
                 name="date"
-                defaultValue={record?.date}
+                value={details.date}
+                onChange={editDetails}
+                aria-describedby={
+                  datePreview ? "inspection-date-preview" : undefined
+                }
                 required
               />
             </label>
             <label>
               Type
-              <select name="phase" defaultValue={record?.phase || "move-in"}>
+              <select name="phase" value={details.phase} onChange={editDetails}>
                 <option value="move-in">Move-in</option>
                 <option value="move-out">Move-out</option>
               </select>
             </label>
           </div>
+          {datePreview && (
+            <p className="hint" id="inspection-date-preview">
+              Selected date: {datePreview}
+            </p>
+          )}
           <h2>Room observations</h2>
           <p className="hint">
             Use the same room names at move-in and move-out so the comparison
             can match them.
           </p>
+          {moveOut && (
+            <div className={styles["room-suggestions"]}>
+              <button
+                className="button button-secondary"
+                type="button"
+                disabled={!apartment}
+                aria-disabled={findingRooms}
+                onClick={() => {
+                  if (!findingRooms) findMoveInRooms();
+                }}
+              >
+                {findingRooms ? "Looking up rooms…" : "Find move-in room names"}
+              </button>
+              <p className="hint" role="status">
+                {currentSuggestions?.error ||
+                  (currentSuggestions?.names?.length
+                    ? "Choose a move-in room name below, or type a different name."
+                    : currentSuggestions
+                      ? "No matching move-in inspection was found. You can still enter room names."
+                      : "Enter the apartment name to look up rooms from its move-in inspection.")}
+              </p>
+              {currentSuggestions?.names?.length > 0 && (
+                <datalist id="move-in-room-names">
+                  {currentSuggestions.names.map((name) => (
+                    <option key={name} value={name} />
+                  ))}
+                </datalist>
+              )}
+            </div>
+          )}
           {rooms.map((room, index) => (
             <fieldset className={styles["room-editor"]} key={room.key}>
               <legend>Room {index + 1}</legend>
@@ -141,6 +233,11 @@ export default function InspectionForm() {
                     }
                     maxLength={80}
                     placeholder="e.g. Living room"
+                    list={
+                      moveOut && currentSuggestions?.names?.length
+                        ? "move-in-room-names"
+                        : undefined
+                    }
                     required
                   />
                 </label>
@@ -148,10 +245,12 @@ export default function InspectionForm() {
                   Condition
                   <select
                     value={room.condition}
+                    required
                     onChange={(event) =>
                       editRoom(room.key, "condition", event.target.value)
                     }
                   >
+                    <option value="">Select a condition</option>
                     {["Excellent", "Good", "Fair", "Needs repair"].map(
                       (condition) => (
                         <option key={condition}>{condition}</option>

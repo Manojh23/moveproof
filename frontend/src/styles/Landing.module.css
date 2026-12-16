@@ -51,7 +51,7 @@
   display: grid;
   gap: 0.86rem;
 }
-.signin-card > .plain-button {
+.signin-card > :global(.plain-button) {
   margin-top: 0.78rem;
   text-align: left;
 }
@@ -60,10 +60,10 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
-.demo-action .button {
+.demo-action :global(.button) {
   width: 100%;
 }
-.demo-action .hint {
+.demo-action :global(.hint) {
   margin-top: 0.5rem;
 }
 @media (max-width: 760px) {

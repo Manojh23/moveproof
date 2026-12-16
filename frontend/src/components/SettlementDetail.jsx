@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { request } from "../api.js";
 import { dateLabel, userType } from "../models.js";
 import { money, statuses } from "../settlementModels.js";
-import "../styles/SettlementDetail.css";
+import styles from "../styles/SettlementDetail.module.css";
+import listStyles from "../styles/Settlements.module.css";
 
 export default function SettlementDetail({ user }) {
   const { id } = useParams();
@@ -12,6 +13,12 @@ export default function SettlementDetail({ user }) {
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
+  const deleteButton = useRef(null);
+  const cancelButton = useRef(null);
+
+  useEffect(() => {
+    if (confirm) cancelButton.current?.focus();
+  }, [confirm]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -39,7 +46,7 @@ export default function SettlementDetail({ user }) {
   const totals = record?.summary.totals;
 
   return (
-    <article className="workspace settlement-detail">
+    <article className="workspace">
       <Link className="back-link" to="/settlements">
         ← Deposit tracker
       </Link>
@@ -51,15 +58,18 @@ export default function SettlementDetail({ user }) {
       {!record && !error && <p role="status">Loading settlement…</p>}
       {record && (
         <>
-          <div className="settlement-detail-header">
+          <div className={styles["settlement-detail-header"]}>
             <div>
-              <span className={"settlement-status " + record.summary.status}>
+              <span
+                className={listStyles["settlement-status"]}
+                data-status={record.summary.status}
+              >
                 {statuses[record.summary.status]}
               </span>
               <h1>{record.apartment}</h1>
             </div>
             {!user.demo && (
-              <div className="settlement-actions">
+              <div className={styles["settlement-actions"]}>
                 <Link
                   className="button button-secondary"
                   to={"/settlements/" + id + "/edit"}
@@ -67,23 +77,37 @@ export default function SettlementDetail({ user }) {
                   Edit settlement
                 </Link>
                 <button
-                  className="plain-button danger"
+                  className="button button-secondary danger"
                   type="button"
+                  ref={deleteButton}
+                  aria-expanded={confirm}
                   onClick={() => setConfirm(true)}
                 >
-                  Delete
+                  Delete settlement
                 </button>
               </div>
             )}
           </div>
           {confirm && (
             <div
-              className="settlement-panel"
+              className={styles["settlement-panel"]}
               role="group"
               aria-label="Confirm deletion"
             >
               <p>Delete this settlement and its refund history?</p>
-              <div className="settlement-actions">
+              <div className={styles["settlement-actions"]}>
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  ref={cancelButton}
+                  onClick={() => {
+                    setConfirm(false);
+                    deleteButton.current.focus();
+                  }}
+                  disabled={busy}
+                >
+                  Cancel
+                </button>
                 <button
                   type="button"
                   className="button button-danger"
@@ -92,18 +116,10 @@ export default function SettlementDetail({ user }) {
                 >
                   Delete settlement
                 </button>
-                <button
-                  type="button"
-                  className="plain-button"
-                  onClick={() => setConfirm(false)}
-                  disabled={busy}
-                >
-                  Cancel
-                </button>
               </div>
             </div>
           )}
-          <dl className="settlement-totals">
+          <dl className={styles["settlement-totals"]}>
             {[
               ["Deposit", totals.contributionCents],
               ["Agreed deductions", totals.deductedCents],
@@ -117,11 +133,16 @@ export default function SettlementDetail({ user }) {
             ))}
           </dl>
           <section
-            className="settlement-panel"
+            className={styles["settlement-panel"]}
             aria-labelledby="roommate-breakdown"
           >
             <h2 id="roommate-breakdown">Roommate breakdown</h2>
-            <div className="settlement-table">
+            <div
+              className={styles["settlement-table"]}
+              role="region"
+              aria-label="Roommate balances table"
+              tabIndex={0}
+            >
               <table>
                 <thead>
                   <tr>
@@ -162,11 +183,11 @@ export default function SettlementDetail({ user }) {
               </table>
             </div>
           </section>
-          <div className="settlement-detail-grid">
-            <section className="settlement-panel">
+          <div className={styles["settlement-detail-grid"]}>
+            <section className={styles["settlement-panel"]}>
               <h2>Agreed deductions</h2>
               {record.deductions.length ? (
-                <ul className="settlement-entries">
+                <ul className={styles["settlement-entries"]}>
                   {record.deductions.map((deduction, index) => (
                     <li key={index}>
                       <div>
@@ -183,12 +204,12 @@ export default function SettlementDetail({ user }) {
                 <p>No deductions recorded.</p>
               )}
             </section>
-            <section className="settlement-panel">
+            <section className={styles["settlement-panel"]}>
               <h2>Refund and follow-up history</h2>
               {!record.payments.length && !record.notes.length ? (
                 <p>No payments or notes yet.</p>
               ) : (
-                <ul className="settlement-entries">
+                <ul className={styles["settlement-entries"]}>
                   {[...record.payments, ...record.notes]
                     .sort((a, b) => b.date.localeCompare(a.date))
                     .map((entry, index) => (
