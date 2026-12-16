@@ -82,9 +82,11 @@ Set `MONGODB_URI` and `SESSION_SECRET` as sensitive environment variables in the
 
 After redeploying with the environment variables, check `/api/health` for `{"ok":true}`. Open **Explore the demo**, then **Deposit tracker**, to load both sets of synthetic records into the deployed database. To verify writes, create an account and save an inspection and a settlement. Reload each page to check that the records persist.
 
-## Project 3 demo video
+## Final project demo video
 
-https://www.youtube.com/watch?v=z_Yhmdo8sqI
+The walkthrough covers the usability study findings, the changes we made, and our choices for typography, colors, and keyboard accessibility.
+
+[Watch the MoveProof final project demo](https://www.youtube.com/watch?v=X6VMca-5wWk)
 
 ## Assets and license
 
