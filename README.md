@@ -94,4 +94,4 @@ Source code is covered by the [MIT License](LICENSE). The interface uses a [livi
 
 ## AI disclosure
 
-AI assistance was used for Project 3 research, brainstorming, and planning. Codex also assisted with implementing, testing, and documenting the final iteration.
+AI assistance was used for Project 3 research, brainstorming, and planning.
