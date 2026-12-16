@@ -1,5 +1,5 @@
 import { dateLabel, inspectionType } from "../models.js";
-import "../styles/ComparisonTable.css";
+import styles from "../styles/ComparisonTable.module.css";
 
 export default function ComparisonTable({ first, second }) {
   const firstRooms = new Map(
@@ -11,8 +11,13 @@ export default function ComparisonTable({ first, second }) {
   const names = new Set([...firstRooms.keys(), ...secondRooms.keys()]);
 
   return (
-    <div className="comparison-table-scroll">
-      <table className="comparison-table">
+    <div
+      className={styles["comparison-table-scroll"]}
+      tabIndex={0}
+      role="region"
+      aria-label="Room comparison table"
+    >
+      <table className={styles["comparison-table"]}>
         <thead>
           <tr>
             <th scope="col">Room</th>
@@ -64,8 +69,9 @@ export default function ComparisonTable({ first, second }) {
                 <td>
                   <span
                     className={
-                      "comparison-status" +
-                      (status === "Same condition" ? " stable" : "")
+                      status === "Same condition"
+                        ? `${styles["comparison-status"]} ${styles.stable}`
+                        : styles["comparison-status"]
                     }
                   >
                     {status}

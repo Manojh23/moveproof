@@ -1,4 +1,4 @@
-# MoveProof · Project 3 design
+# MoveProof · Final project design
 
 Manoj Harridoss and Kavya Korem · Northeastern University CS 5610
 
@@ -18,7 +18,7 @@ Student renters often have scattered room photos and notes when they move into o
 ### Manoj · Inspection Journal
 
 - As Maya, I want to create, edit, and delete an inspection with an apartment name, date, type, and room observations so I can maintain a dependable record.
-- As Maya, I want to browse my inspections and filter them by apartment, inspection type, or date so I can find an earlier observation.
+- As Maya, I want to filter inspections by apartment, type, or date and sort oldest first so I can find an earlier observation. I want to see which filters are active and clear them easily.
 - As Maya, I want to pick a move-in and move-out inspection for the same apartment and compare the room conditions so I can review changed conditions and missing observations.
 - As Maya, I want to print the side-by-side comparison so I can reference it during a move-out conversation.
 
@@ -39,9 +39,9 @@ A renter can open the synthetic demo, sign in, or create an account from one scr
 
 ### Inspection journal
 
-Filters and inspection cards give renters an overview. From the journal, they can open a record, add an inspection, or start a comparison.
+The page heading and the actions for adding an inspection or starting a comparison come first. The **Find inspections** fieldset groups the apartment, type, date, and sort controls. Results show the active filters and the matching record count before the inspection cards.
 
-![Inspection journal with apartment, type, and date filters and synthetic record cards](inspection-journal.png)
+![Final journal with Beacon Street Apartment selected and records sorted oldest first](inspection-journal-final.webp)
 
 ### Inspection editor
 
@@ -79,3 +79,17 @@ The workflows each keep their own apartment label and own records. Express provi
 ## Implementation details
 
 The project uses Node.js, Express with ES modules, client-rendered React with Hooks, the native MongoDB driver, and Passport sessions. React components have their own files, and styled components import their corresponding CSS.
+
+## Final iteration · Inspection Journal
+
+In the usability study, a participant reported that finding older records was difficult even with the original filters. Manoj grouped the filters under a visible heading, added oldest-first sorting across all pages, and added an applied-filter summary with a reset action. The result count updates when filters or pages change.
+
+The journal aligns headings and controls on a shared grid. Controls wrap on narrow screens in the same order as the keyboard flow. Instrument Serif sets the page titles, and DM Sans is used for forms, controls, and record details. Dark green marks primary actions, outlined buttons mark secondary actions and cancellation, and rust marks deletion.
+
+The journal uses labeled native controls, a results status announcement, and a visible keyboard focus indicator. Focus moves to a new room's first input after adding it and to the result heading after running a comparison. Delete confirmation opens with focus on **Cancel** and returns focus to the original button if canceled. Each of the six Inspection Journal components has its own CSS Module.
+
+### Validation
+
+- `npm run lint`, `npm run format:check`, and `npm run build` passed.
+- Browser checks against a local MongoDB covered demo entry, skip-to-content, oldest-first ordering across pages, applying and clearing filters, comparison, and creating, viewing, editing, and deleting an inspection. The demo displayed 1,000 inspections and 1,000 settlements.
+- Axe reported zero violations and zero items requiring review across nine states: landing, demo journal, filtered journal, comparison results, inspection editor, inspection detail, demo deposit list, demo deposit detail, and settlement editor.

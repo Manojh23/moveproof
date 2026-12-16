@@ -26,6 +26,7 @@ router.use((req, res, next) => {
 
 router.get("/", async (req, res) => {
   const filter = inspectionFilter(req.ownerId, req.query);
+  const direction = req.query.sort === "oldest" ? 1 : -1;
   const requested = Number(req.query.page);
   const page =
     Number.isSafeInteger(requested) && requested > 0
@@ -34,7 +35,7 @@ router.get("/", async (req, res) => {
   const [records, total] = await Promise.all([
     req.inspections
       .find(filter)
-      .sort({ date: -1, _id: -1 })
+      .sort({ date: direction, _id: direction })
       .skip((page - 1) * pageSize)
       .limit(pageSize)
       .toArray(),

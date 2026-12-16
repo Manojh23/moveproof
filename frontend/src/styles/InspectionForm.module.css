@@ -36,7 +36,7 @@
 .room-fields {
   grid-template-columns: 1.6fr 1fr;
 }
-.room-editor .plain-button {
+.room-editor :global(.plain-button) {
   justify-self: start;
 }
 .form-save {
@@ -44,7 +44,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
-.inspection-form .error {
+.inspection-form :global(.error) {
   margin-top: 0.7rem;
 }
 @media (max-width: 600px) {

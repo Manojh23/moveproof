@@ -1,36 +1,34 @@
 import { Link } from "react-router-dom";
 import { dateLabel, inspectionType, phaseLabel } from "../models.js";
-import "../styles/InspectionCard.css";
+import styles from "../styles/InspectionCard.module.css";
 
 export default function InspectionCard({ record }) {
   return (
-    <li className="inspection-card">
-      <div className="inspection-card-meta">
+    <li className={styles["inspection-card"]}>
+      <div className={styles["inspection-card-meta"]}>
         <span className={"phase " + record.phase}>
           {phaseLabel[record.phase]}
         </span>
         <time dateTime={record.date}>{dateLabel(record.date)}</time>
       </div>
-      <h3>
-        <Link to={"/journal/" + record.id}>{record.apartment}</Link>
-      </h3>
+      <h3>{record.apartment}</h3>
       <p>
         {record.rooms.length} {record.rooms.length === 1 ? "room" : "rooms"}{" "}
         documented
       </p>
       <Link
-        className="inspection-card-link"
+        className={styles["inspection-card-link"]}
         aria-label={
-          "View " +
+          "View inspection: " +
           record.apartment +
           " " +
           phaseLabel[record.phase] +
-          " inspection on " +
+          " on " +
           dateLabel(record.date)
         }
         to={"/journal/" + record.id}
       >
-        View inspection <span aria-hidden="true">→</span>
+        View inspection
       </Link>
     </li>
   );

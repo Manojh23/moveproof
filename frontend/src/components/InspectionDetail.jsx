@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { request } from "../api.js";
 import { dateLabel, phaseLabel, userType } from "../models.js";
-import "../styles/InspectionDetail.css";
+import styles from "../styles/InspectionDetail.module.css";
 
 export default function InspectionDetail({ user }) {
   const { id } = useParams();
@@ -11,6 +11,12 @@ export default function InspectionDetail({ user }) {
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const deleteButton = useRef(null);
+  const cancelButton = useRef(null);
+
+  useEffect(() => {
+    if (confirm) cancelButton.current?.focus();
+  }, [confirm]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -47,9 +53,9 @@ export default function InspectionDetail({ user }) {
       {!record && !error && <p role="status">Loading inspection…</p>}
       {record && (
         <>
-          <div className="detail-title">
+          <div className={styles["detail-title"]}>
             <div>
-              <div className="detail-meta">
+              <div className={styles["detail-meta"]}>
                 <span className={"phase " + record.phase}>
                   {phaseLabel[record.phase]}
                 </span>
@@ -58,7 +64,7 @@ export default function InspectionDetail({ user }) {
               <h1>{record.apartment}</h1>
             </div>
             {!user.demo && (
-              <div className="detail-actions">
+              <div className={styles["detail-actions"]}>
                 <Link
                   className="button button-secondary"
                   to={"/journal/" + id + "/edit"}
@@ -66,22 +72,36 @@ export default function InspectionDetail({ user }) {
                   Edit inspection
                 </Link>
                 <button
-                  className="plain-button danger"
+                  className="button button-secondary danger"
                   type="button"
+                  ref={deleteButton}
+                  aria-expanded={confirm}
                   onClick={() => setConfirm(true)}
                 >
-                  Delete
+                  Delete inspection
                 </button>
               </div>
             )}
           </div>
           {confirm && (
             <div
-              className="delete-panel"
+              className={styles["delete-panel"]}
               role="group"
               aria-label="Confirm deletion"
             >
               <p>Delete this inspection and all of its room observations?</p>
+              <button
+                type="button"
+                className="button button-secondary"
+                ref={cancelButton}
+                onClick={() => {
+                  setConfirm(false);
+                  deleteButton.current.focus();
+                }}
+                disabled={removing}
+              >
+                Cancel
+              </button>
               <button
                 type="button"
                 className="button button-danger"
@@ -90,18 +110,10 @@ export default function InspectionDetail({ user }) {
               >
                 Delete inspection
               </button>
-              <button
-                type="button"
-                className="plain-button"
-                onClick={() => setConfirm(false)}
-                disabled={removing}
-              >
-                Cancel
-              </button>
             </div>
           )}
           <Link
-            className="compare-detail-link"
+            className={styles["compare-detail-link"]}
             to={
               "/journal/compare?" +
               new URLSearchParams({ apartment: record.apartment })
@@ -110,11 +122,11 @@ export default function InspectionDetail({ user }) {
             Compare inspections for this apartment →
           </Link>
           <h2>Room observations</h2>
-          <ul className="room-list">
+          <ul className={styles["room-list"]}>
             {record.rooms.map((room) => (
-              <li className="room-observation" key={room.name}>
+              <li className={styles["room-observation"]} key={room.name}>
                 <h3>{room.name}</h3>
-                <p className="condition">{room.condition}</p>
+                <p className={styles["condition"]}>{room.condition}</p>
                 {room.notes && <p>{room.notes}</p>}
                 {room.links.map((link, index) => (
                   <a

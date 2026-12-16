@@ -1,19 +1,19 @@
 # MoveProof
 
-**Project team** · Manoj Harridoss and Kavya Korem  
-**Course** · [CS 5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_online_fall_2026/) · [Canvas](https://northeastern.instructure.com/courses/261032)  
-**Assignment** · Project 3  
-**Website** · [MoveProof on Vercel](https://moveproof-chi.vercel.app)
+- **Project team** · Manoj Harridoss and Kavya Korem
+- **Course** · [CS 5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_online_fall_2026/) · [Canvas](https://northeastern.instructure.com/courses/261032)
+- **Assignment** · CS 5610 Final Project, built on Project 3
+- **Website** · [MoveProof on Vercel](https://moveproof-chi.vercel.app)
 
 MoveProof helps student renters document apartment conditions and track shared deposit refunds. The Inspection Journal preserves dated room observations, photo links, and printable comparisons. The Deposit Tracker shows what each roommate contributed, what was deducted, and what refund they are still owed.
 
-![MoveProof inspection journal showing sample apartment records and filters](docs/inspection-journal.png)
+![MoveProof demo showing the active apartment filter, oldest-first sort, and matching inspection records](docs/inspection-journal-final.webp)
 
 ## Use the inspection journal
 
 1. Select **Explore the demo** to browse 1,000 synthetic inspections, or create an account for your own journal.
 2. Select **New inspection** and record the apartment name, date, inspection type, and each room’s condition. Add notes and up to three photo links per room if needed.
-3. Filter the journal by apartment, inspection type, or date. Open an inspection to read, edit, or delete it.
+3. Under **Find inspections**, filter by apartment, inspection type, or date. Choose **Oldest first** to find earlier records. Select **Apply filters** to see the active filters and matching count, or **Clear filters** to reset the list. Open a record to read, edit, or delete it.
 4. Select **Compare inspections** and choose a move-in and a move-out record for the same apartment. The demo includes both inspections for **Beacon Street Apartment**. Select **Print comparison** to print the table or save a PDF from your browser.
 
 ## Use the deposit tracker
@@ -58,7 +58,15 @@ Client-side React uses the Fetch API to call same-origin Express endpoints. The 
 | `users`              | Registered renter accounts and password hashes.                                                                                                                            |
 | `sessions`           | Passport login sessions with an expiration time.                                                                                                                           |
 
-The [design document](docs/DESIGN.md) describes both Project 3 workflows, personas, user stories, and mockups.
+The [design document](docs/DESIGN.md) covers both workflows, personas, user stories, and the final Inspection Journal changes.
+
+### Final project iteration: Inspection Journal (Manoj Harridoss)
+
+Usability feedback highlighted how hard it was to find older records. The journal now groups search and sorting under **Find inspections**, shows applied filters, and announces the result count. It supports sorting by oldest date across the full collection, including demo records.
+
+The six Inspection Journal components use CSS Modules. The main action sits next to the page heading. Instrument Serif distinguishes page titles, and DM Sans keeps forms and controls readable. Dark green identifies the primary action, outlined buttons indicate secondary actions and cancellation, and rust marks deletion.
+
+Use **Tab** and **Shift+Tab** to move through the controls, **Enter** to apply filters, and the arrow keys to select a sort order. The first Tab on the landing page reveals **Skip to content**. The [validation notes](docs/DESIGN.md#validation) describe the keyboard and axe checks.
 
 ## Production deployment
 
@@ -68,7 +76,8 @@ Set `MONGODB_URI` and `SESSION_SECRET` as sensitive environment variables in the
 
 After redeploying with the environment variables, check `/api/health` for `{"ok":true}`. Open **Explore the demo**, then **Deposit tracker**, to load both sets of synthetic records into the deployed database. To verify writes, create an account and save an inspection and a settlement. Reload each page to check that the records persist.
 
-## Video demo
+## Project 3 demo video
+
 https://www.youtube.com/watch?v=z_Yhmdo8sqI
 
 ## Assets and license
@@ -77,5 +86,4 @@ Source code is covered by the [MIT License](LICENSE). The interface uses a [livi
 
 ## AI disclosure
 
-AI assistance was used for research, brainstorming, and project planning. All implementation, testing, and documentation were completed independently by the team.
-
+AI assistance was used for Project 3 research, brainstorming, and planning. Codex also assisted with implementing, testing, and documenting the final project iteration of the Inspection Journal.

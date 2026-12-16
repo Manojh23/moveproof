@@ -22,13 +22,6 @@
 .inspection-card h3 {
   overflow-wrap: anywhere;
 }
-.inspection-card h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.inspection-card h3 a:hover {
-  text-decoration: underline;
-}
 .inspection-card-link {
   font-size: 0.84rem;
   font-weight: 750;

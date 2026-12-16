@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { request } from "../api.js";
-import "../styles/InspectionForm.css";
+import styles from "../styles/InspectionForm.module.css";
 
 const emptyRoom = { name: "", condition: "Good", notes: "", links: "" };
 const newRoom = () => ({ ...emptyRoom, key: crypto.randomUUID() });
@@ -13,6 +13,14 @@ export default function InspectionForm() {
   const [rooms, setRooms] = useState(() => [newRoom()]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const newRoomInput = useRef(null);
+  const roomToFocus = useRef(null);
+
+  useEffect(() => {
+    if (!roomToFocus.current) return;
+    newRoomInput.current?.focus();
+    roomToFocus.current = null;
+  }, [rooms]);
 
   useEffect(() => {
     if (!id) return;
@@ -70,7 +78,7 @@ export default function InspectionForm() {
   }
 
   return (
-    <article className="workspace inspection-form-page">
+    <article className={`workspace ${styles["inspection-form-page"]}`}>
       <Link className="back-link" to={id ? "/journal/" + id : "/journal"}>
         ← {id ? "Back to inspection" : "Inspection journal"}
       </Link>
@@ -85,8 +93,8 @@ export default function InspectionForm() {
           <p role="status">Loading inspection…</p>
         ))}
       {(!id || record) && (
-        <form className="inspection-form" onSubmit={save}>
-          <div className="form-top">
+        <form className={styles["inspection-form"]} onSubmit={save}>
+          <div className={styles["form-top"]}>
             <label>
               Apartment name
               <input
@@ -120,12 +128,13 @@ export default function InspectionForm() {
             can match them.
           </p>
           {rooms.map((room, index) => (
-            <fieldset className="room-editor" key={room.key}>
+            <fieldset className={styles["room-editor"]} key={room.key}>
               <legend>Room {index + 1}</legend>
-              <div className="room-fields">
+              <div className={styles["room-fields"]}>
                 <label>
                   Room name
                   <input
+                    ref={room.key === roomToFocus.current ? newRoomInput : null}
                     value={room.name}
                     onChange={(event) =>
                       editRoom(room.key, "name", event.target.value)
@@ -196,7 +205,11 @@ export default function InspectionForm() {
             className="button button-secondary"
             type="button"
             disabled={rooms.length >= 20}
-            onClick={() => setRooms((current) => [...current, newRoom()])}
+            onClick={() => {
+              const room = newRoom();
+              roomToFocus.current = room.key;
+              setRooms((current) => [...current, room]);
+            }}
           >
             + Add room
           </button>
@@ -205,7 +218,7 @@ export default function InspectionForm() {
               {error}
             </p>
           )}
-          <div className="form-save">
+          <div className={styles["form-save"]}>
             <button className="button" disabled={busy}>
               {busy ? "Saving…" : "Save inspection"}
             </button>

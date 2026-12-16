@@ -22,7 +22,7 @@
 .comparison-result {
   margin-top: 1.4rem;
 }
-.comparison-result .section-heading {
+.comparison-result :global(.section-heading) {
   margin-bottom: 0.8rem;
 }
 @media print {
@@ -30,7 +30,7 @@
     width: 100%;
     margin: 0;
   }
-  .comparison-page > .back-link,
+  .comparison-page > :global(.back-link),
   .comparison-intro,
   .comparison-controls,
   .comparison-result button {

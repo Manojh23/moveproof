@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   Navigate,
@@ -24,6 +24,14 @@ export default function App() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+  const main = useRef(null);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    main.current.focus();
+  }, [pathname]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -90,7 +98,7 @@ export default function App() {
           )}
         </div>
       </header>
-      <main id="main">
+      <main id="main" ref={main} tabIndex={-1}>
         {error && (
           <p className="site-error error" role="alert">
             {error}

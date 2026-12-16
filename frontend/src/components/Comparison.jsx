@@ -1,18 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { request } from "../api.js";
 import { dateLabel } from "../models.js";
 import ComparisonTable from "./ComparisonTable.jsx";
-import "../styles/Comparison.css";
+import styles from "../styles/Comparison.module.css";
 
 export default function Comparison() {
   const [params, setParams] = useSearchParams();
   const apartment = params.get("apartment") || "";
+  const [search, setSearch] = useState(apartment);
   const [loaded, setLoaded] = useState(null);
   const [selection, setSelection] = useState({ first: "", second: "" });
   const [pair, setPair] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const comparisonHeading = useRef(null);
+
+  useEffect(() => {
+    setSearch(apartment);
+    setSelection({ first: "", second: "" });
+    setPair(null);
+    setError("");
+  }, [apartment]);
+
+  useEffect(() => {
+    if (pair) comparisonHeading.current?.focus();
+  }, [pair]);
 
   useEffect(() => {
     if (!apartment) return;
@@ -32,11 +45,8 @@ export default function Comparison() {
 
   function find(event) {
     event.preventDefault();
-    const value = new FormData(event.currentTarget).get("apartment").trim();
+    const value = search.trim();
     if (!value || value === apartment || busy) return;
-    setError("");
-    setPair(null);
-    setSelection({ first: "", second: "" });
     setParams({ apartment: value });
   }
 
@@ -75,19 +85,18 @@ export default function Comparison() {
     pair && pair[0].apartment.toLowerCase() === apartment.toLowerCase();
 
   return (
-    <article className="workspace comparison-page">
+    <article className={`workspace ${styles["comparison-page"]}`}>
       <Link className="back-link" to="/journal">
         ← Inspection journal
       </Link>
       <h1>Compare inspections</h1>
-      <p className="comparison-intro">
+      <p className={styles["comparison-intro"]}>
         Choose a move-in and a move-out inspection for the same apartment.
         Matching room names appear side by side.
       </p>
       <form
-        className="comparison-controls apartment-find"
+        className={`${styles["comparison-controls"]} ${styles["apartment-find"]}`}
         onSubmit={find}
-        key={apartment}
       >
         <label>
           Exact apartment name
@@ -95,7 +104,8 @@ export default function Comparison() {
             name="apartment"
             maxLength={100}
             placeholder="e.g. Beacon Street Apartment"
-            defaultValue={apartment}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
             required
           />
         </label>
@@ -113,7 +123,7 @@ export default function Comparison() {
         </p>
       )}
       {moveIns?.length > 0 && moveOuts?.length > 0 && (
-        <form className="comparison-controls" onSubmit={compare}>
+        <form className={styles["comparison-controls"]} onSubmit={compare}>
           {[
             ["first", "Move-in inspection", moveIns],
             ["second", "Move-out inspection", moveOuts],
@@ -149,11 +159,13 @@ export default function Comparison() {
       )}
       {showingPair && (
         <section
-          className="comparison-result"
+          className={styles["comparison-result"]}
           aria-labelledby="comparison-heading"
         >
           <div className="section-heading">
-            <h2 id="comparison-heading">{pair[0].apartment}</h2>
+            <h2 id="comparison-heading" ref={comparisonHeading} tabIndex={-1}>
+              {pair[0].apartment}
+            </h2>
             <button
               type="button"
               className="button button-secondary"
