@@ -88,9 +88,14 @@ The journal aligns headings and controls on a shared grid. Controls wrap on narr
 
 The journal uses labeled native controls, a results status announcement, and a visible keyboard focus indicator. Focus moves to a new room's first input after adding it and to the result heading after running a comparison. Inspection and settlement delete confirmations open with focus on **Cancel** and return focus to the original button if canceled. The comparison and roommate tables can be scrolled from the keyboard.
 
-### Kavya's inspection form review
+### Study contributions
 
-Kavya observed three renters complete all of the inspection tasks. Her review focused on mistakes a renter could make even when the form let them finish. A blank starting condition makes renters choose a rating on purpose. A written-out date lets them check the month and day before saving. When the renter looks up move-in room names, the form suggests names from the latest move-in record for the same apartment on or before the selected date. The renter can reuse a suggestion or enter a new name. These changes support the side-by-side comparison by making the original observations easier to record and match. See the [session results](USABILITY-STUDY.md#kavyas-inspection-sessions).
+| Moderator       | Study focus                                                             | Design decisions informed by the study                                                                         |
+| --------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Manoj Harridoss | Account setup and inspection and settlement tasks across three sessions | Oldest-first search, visible filter state, clearer deposit field guidance, and more visible actions.           |
+| Kavya Korem     | Saving move-in and move-out observations in three sessions              | Explicit condition selection, a date written in words, and move-in room name suggestions for move-out records. |
+
+See the [task results and findings](USABILITY-STUDY.md#task-results) for both sets of sessions.
 
 ### Validation
 
